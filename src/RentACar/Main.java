@@ -34,12 +34,8 @@ public class Main {
                 case 1:
         Owner owner = new Owner();
         owner.ownerAccess();
-
-
                     break;
                 case 2:
-
-
                     Booking booking = new Booking();
                     Payments payments = new Payments();
 
@@ -49,10 +45,10 @@ public class Main {
 
                     // Calculate the total rent
                     payments.updatePaymentsDetails();
-
-
                     break;
-
+                default:
+                    System.out.println("Wrong Input! Please check your Input");
+                    break;
             }
 
 
