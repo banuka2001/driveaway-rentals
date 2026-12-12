@@ -19,8 +19,7 @@ public class CarDetails {
             statement.executeUpdate(sql.createCarDetails());
             System.out.println("Table 'Car Owner' checked/created.");
 
-//            statement.executeUpdate(sql.clearCarDetails());
-//            statement.executeUpdate(sql.resetAutoIncrementCar());
+
 
             // Insert data into the table
             PreparedStatement preparedStatement = connection.prepareStatement(sql.setCarDetails());
@@ -64,6 +63,8 @@ public class CarDetails {
         PreparedStatement preparedStatement = connection.prepareStatement(sql.setCarDetails());
 
         while (true) {
+            scanner.nextLine();
+
             System.out.print("Enter Brand Name (or type 'exit' to leave this section): ");
             String brandName = scanner.nextLine();
 
@@ -82,7 +83,6 @@ public class CarDetails {
             System.out.print("Enter Rent Cost per month: ");
             double cost = scanner.nextDouble();
 
-            scanner.close();
 
             preparedStatement.setString(1, brandName);
             preparedStatement.setString(2, modelName);
@@ -91,6 +91,7 @@ public class CarDetails {
 
             preparedStatement.executeUpdate();
         }
+
     }
 
     private void setCarDetails (PreparedStatement preparedStatement, String brandName, String modelName, int modelYear, double cost) throws SQLException {

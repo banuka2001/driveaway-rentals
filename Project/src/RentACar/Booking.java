@@ -32,10 +32,8 @@ public class Booking {
     public void addBooking ()  {
 
        try {
-
            // executing update customer method from Customer class
            customer.updateCustomers();
-
 
            Statement statement = connection.createStatement();
            statement.executeUpdate(sql.createBookingDetails());
@@ -48,16 +46,11 @@ public class Booking {
            System.out.print("Select a car no for booking: ");
            carID = scanner.nextInt();
 
-
-
-            updateCarTable();
-
+           updateCarTable();
 
            // get days from user
            System.out.print("How many days do you like to rent the car you selected: ");
            days = scanner.nextInt();
-
-
 
            PreparedStatement preparedStatement = connection.prepareStatement(sql.setBookingDetails());
            // update booking table
@@ -72,16 +65,12 @@ public class Booking {
 
    private void updateCarTable() throws StopProgrammeException {
 
-
        try {
        // update cars list when a customer booked a car
-
            PreparedStatement prst = connection.prepareStatement(sql.updateCars());
             prst.setInt(1, carID);
-
        // Execute update query
        int rowsAffected = prst.executeUpdate();
-
        // Check if the update was successful
        if (rowsAffected > 0) {
            System.out.println("Car available");
@@ -96,8 +85,7 @@ public class Booking {
    }
 
    //will get monthly rental cost of the selected car
-
-   public double getCost() throws SQLException {
+    public double getCost() throws SQLException {
 
         double cost = 0;
        //get cost for selected car

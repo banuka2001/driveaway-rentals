@@ -23,15 +23,12 @@ public class Payments {
         }
 
         private void calculateTotalRent () throws SQLException {
-
             // make sure the addbooking method run before calculation part.
             booking.addBooking();
-         double cost = booking.getCost();
-         days = booking.getDays();
+                double cost = booking.getCost();
+                days = booking.getDays();
 
-
-
-            double costPerDay = cost / 30;
+                double costPerDay = cost / 30;
 
             int months = calculateMonths();
             int remainingDays = calculateDays();

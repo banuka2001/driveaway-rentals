@@ -1,0 +1,4 @@
+- I used IntelliJ IDEA for this project.
+-I have used JBCD API to connect this java application to Local MySQL server.
+- In Order to run the application you need to enter your local MySQL database server username and password in the beginning of the program.
+- For owner access password in section 1 use : "Hello" as password.

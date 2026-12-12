@@ -3,13 +3,12 @@ package RentACar;
 public class SQLstatements {
 
     public String setCreateDatabaseSQL() {
-        String createDatabaseSQL = "CREATE DATABASE IF NOT EXISTS CarAgencyDB";
-        return createDatabaseSQL;
+        return "CREATE DATABASE IF NOT EXISTS CarAgencyDB";
     }
 
     // Create Table queries
     public String createCarDetails () {
-        String createTableSQL = "CREATE TABLE IF NOT EXISTS CarDetails (" +
+        return "CREATE TABLE IF NOT EXISTS CarDetails (" +
                 "    Car_id INT PRIMARY KEY AUTO_INCREMENT, " +
                 "    Brand_Name VARCHAR(50), " +
                 "    Model_Name VARCHAR(50)," +
@@ -17,23 +16,21 @@ public class SQLstatements {
                 "    Cost DECIMAL(10, 2), " +
                 "    isAvailable BOOLEAN DEFAULT TRUE " +
                 ") ";
-        return createTableSQL;
     }
 
 
     public String createCustomerDetails  () {
-        String createTableSQL = "CREATE TABLE IF NOT EXISTS CustomerDetails ( " +
+        return "CREATE TABLE IF NOT EXISTS CustomerDetails ( " +
                 "    Customer_id INT PRIMARY KEY AUTO_INCREMENT, " +
                 "    Name VARCHAR(100), " +
                 "    Address VARCHAR(255), " +
                 "    Phone_number CHAR(10), " +
                 "    NIC VARCHAR(15) UNIQUE" +
                 ") ";
-        return createTableSQL;
     }
 
     public String createBookingDetails  () {
-        String createTableSQL = "CREATE TABLE IF NOT EXISTS BookingDetails (" +
+        return "CREATE TABLE IF NOT EXISTS BookingDetails (" +
                 "    Booking_id INT PRIMARY KEY AUTO_INCREMENT, " +
                 "    Booking_date DATE, " +
                 "    Due_date DATE, " +
@@ -41,95 +38,80 @@ public class SQLstatements {
                 "    Customer_id INT, " +
                 "    FOREIGN KEY (Car_id) REFERENCES CarDetails(Car_id), " +
                 "    FOREIGN KEY (Customer_id) REFERENCES CustomerDetails(Customer_id) " +
-                ") " ;
-        return createTableSQL;
+                ") ";
     }
 
     public String createPaymentDetails   () {
-        String createTableSQL = "CREATE TABLE IF NOT EXISTS PaymentDetails ( " +
+        return "CREATE TABLE IF NOT EXISTS PaymentDetails ( " +
                 "    Payment_id INT PRIMARY KEY AUTO_INCREMENT , " +
                 "    Booking_id INT , " +
                 "    Total_Payment DECIMAL(10, 2), " +
                 "    FOREIGN KEY (Booking_id) REFERENCES BookingDetails(Booking_id) " +
                 ") ";
-        return createTableSQL;
     }
 
 
     //Add table details statements
         public String setCarDetails() {
-        String insertTableData = "INSERT INTO CarDetails (Brand_Name, Model_Name, Model_Year, Cost) VALUES (?, ?, ?, ?)";
-        return insertTableData;
+            return "INSERT INTO CarDetails (Brand_Name, Model_Name, Model_Year, Cost) VALUES (?, ?, ?, ?)";
     }
 
     public String setCustomerDetails () {
-        String insertTableData = "INSERT INTO CustomerDetails (Name, Address, Phone_number, NIC) VALUES (?, ?, ?, ?)";
 
-        return insertTableData;
+        return "INSERT INTO CustomerDetails (Name, Address, Phone_number, NIC) VALUES (?, ?, ?, ?)";
     }
     public String setBookingDetails () {
-        String insertTableData = "INSERT INTO BookingDetails (Booking_date, Due_date, Car_id, Customer_id) VALUES (?, ?, ?, ?)";
-        return insertTableData;
+        return "INSERT INTO BookingDetails (Booking_date, Due_date, Car_id, Customer_id) VALUES (?, ?, ?, ?)";
     }
 
     public String setPaymentDetails () {
-        String insertTableData = "INSERT INTO PaymentDetails (Booking_id, Total_Payment) VALUES (?, ?)";
-        return insertTableData;
+        return "INSERT INTO PaymentDetails (Booking_id, Total_Payment) VALUES (?, ?)";
     }
 
 
     // Show Table data queries
         public String showCarDetails() {
-            String showDetails = "SELECT * FROM CarDetails WHERE isAvailable = 1";
-        return showDetails ;
+            return "SELECT * FROM CarDetails WHERE isAvailable = 1";
     }
         public String showCustomerDetails() {
-            String showDetails = "SELECT * FROM CustomerDetails";
-            return showDetails;
+            return "SELECT * FROM CustomerDetails";
         }
         public String showBookingDetails() {
-            String showDetails = "SELECT * FROM BookingDetails";
-            return showDetails;
+            return "SELECT * FROM BookingDetails";
         }
 
         public String showPaymentDetails() {
-            String showDetails = "SELECT * FROM PaymentDetails";
-            return showDetails;
+            return "SELECT * FROM PaymentDetails";
         }
 
-        //Chech if CarDetail table already exist or not
+        //Check if CarDetail table already exist or not
     public String checkTableCarDetail() {
-        String checkTable = "SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ? LIMIT 1";
-        return checkTable;
+        return "SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ? LIMIT 1";
     }
 
         //Table clear queries.
         public String clearCarDetails() {
-            String clearCarDetails = "DELETE FROM CarDetails";
-        return clearCarDetails;
+            return "DELETE FROM CarDetails";
         }
 
         public String clearBookingDetails() {
-            String clearBookingDetails = "DELETE FROM BookingDetails";
-        return clearBookingDetails;
+            return "DELETE FROM BookingDetails";
         }
 
         public String clearCustomerDetails() {
-            String clearBookingDetails = "DELETE FROM CustomerDetails";
-        return clearBookingDetails;
+            return "DELETE FROM CustomerDetails";
         }
 
         //update cars
 
         public String updateCars() {
-            String updateCars = "UPDATE CarDetails SET isAvailable = 0 WHERE Car_id = ? AND isAvailable = 1";
 
-            return updateCars;
+            return "UPDATE CarDetails SET isAvailable = 0 WHERE Car_id = ? AND isAvailable = 1";
         }
 
 
     public String generateReport() {
-        String report = "SELECT " +
+        return "SELECT " +
                 "    CarDetails.Brand_Name AS Car_Brand, " +
                 "    CarDetails.Model_Name AS Car_Model, " +
                 "    CustomerDetails.Name AS Customer_Name, " +
@@ -144,7 +126,6 @@ public class SQLstatements {
                 "CustomerDetails ON BookingDetails.Customer_id = CustomerDetails.Customer_id " +
                 "JOIN " +
                 "PaymentDetails ON BookingDetails.Booking_id = PaymentDetails.Booking_id;";
-        return report;
     }
 
     // getters

@@ -59,7 +59,7 @@ public class Customer {
     }
 
     // data collection
-    private void collectCustomerDetails(Scanner scanner, PreparedStatement preparedStatement) throws SQLException,StopProgrammeException {
+        private void collectCustomerDetails(Scanner scanner, PreparedStatement preparedStatement) throws SQLException,StopProgrammeException {
 
         // clear input buffer
         scanner.nextLine();
